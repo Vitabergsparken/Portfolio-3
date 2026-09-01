@@ -289,24 +289,34 @@ function Resume() {
         <h2>Experience</h2>
 
         <div className="resume__entry">
+          <h3>AI-assisted Design &amp; Prototyping</h3>
+          <span className="when">April 2026 – Present</span>
+          <p>Extensive experience using Claude Design and Claude Code to rapidly explore concepts and produce high-fidelity prototypes.</p>
+        </div>
+
+        <div className="resume__entry">
+          <h3>Evaluation of UI and user research</h3>
+          <span className="when">March 2026</span>
+          <p>Evaluated UI for usability and accessibility improvements, as well as the planned user research, including interviews.</p>
+        </div>
+
+        <div className="resume__entry">
           <h3>inamo (Feedbackfrog) — Market and user-research</h3>
-          <span className="when">Feb 2025 – May 2025</span>
-          <p>Mapping out product and researching market with the purpose of creating a prioritized roadmap — considering ROI, usability and user input — to guide further development of the digital product.</p>
-          <p>Project included: assessment of product, competitor analysis, researching features, desktop research on testing methods, user interviews, AI-analysis and affinity mapping.</p>
+          <span className="when">February 2024 – May 2025</span>
+          <p>Mapped products and markets to create prioritized roadmaps based on ROI, usability, and user insights, providing direction for continued product development.</p>
         </div>
 
         <div className="resume__entry">
           <h3>Arcledi OÜ — Developing product</h3>
-          <span className="when">Oct 2024 – Feb 2025</span>
-          <p>Managing project of developing concept design for two SaaS products.</p>
-          <p>Project included: research, market analysis, persona creation, experimental AI-refinement, sketching and wireframes.</p>
+          <span className="when">October 2024 – February 2025</span>
+          <p>Led concept design projects for two SaaS products.</p>
         </div>
 
         <h2>Education</h2>
 
         <div className="resume__entry">
           <h3>Chas Academy — UX-design and agile project management</h3>
-          <span className="when">Aug 2023 – June 2025</span>
+          <span className="when">August 2023 – June 2025</span>
           <ul>
             <li>User research</li>
             <li>Agile project management</li>
@@ -320,7 +330,6 @@ function Resume() {
 
         <div className="resume__entry">
           <h3>Stockholm University</h3>
-          <span className="when">Oct 2024 – Feb 2025</span>
           <ul>
             <li>Psychology I</li>
             <li>Practical philosophy I</li>
@@ -328,9 +337,9 @@ function Resume() {
         </div>
 
         <div className="resume__foot">
-          <span>lestider@gmail.com</span>
+          <a href="mailto:lestider@gmail.com" target="_blank" rel="noopener noreferrer" style={{border:0}}>lestider@gmail.com</a>
           <span>|</span>
-          <span>(+46) 720 11 66 96</span>
+          <a href="tel:+46720116696" target="_blank" rel="noopener noreferrer" style={{border:0}}>(+46) 720 11 66 96</a>
           <span>|</span>
           <a href="https://www.linkedin.com/in/leo-stider-0b781028b/" target="_blank" rel="noopener noreferrer" style={{border:0}}>LinkedIn</a>
         </div>
