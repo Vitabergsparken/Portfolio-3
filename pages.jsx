@@ -58,8 +58,122 @@ function About({ onNavigate }) {
 // CASE STUDIES
 // ============================================================
 
+// Order of the cases everywhere: Work page, cube, and "Next case" links.
+// To reorder, add or remove a case, change this list only.
+const CASE_ORDER = ["jobbagenten", "inamo", "aiportfolio"];
+
 const CASES = {
+  jobbagenten: {
+    year: "2026",
+    kind: "Product",
+    listTitle: "Jobbagenten — a job agent that gets better at finding your job every time you use it",
+    cubeLabel: "Product — Jobbagenten",
+    eyebrow: "Product · 2026",
+    title: "Jobbagenten — a job agent that gets better at finding your job every time you use it.",
+    meta: [
+    ["Role", "Designer + builder"],
+    ["Tools", "Claude Code, Python"],
+    ["Year", "Sep — Oct 2026"],
+    ["Running cost", "0 kr extra"]],
+
+    cover: "lav",
+    coverArt: "squares",
+    sections: [
+    {
+      h: "The problem",
+      body: [
+      "Nothing is as tedious as reading job ads. I already know what I want — I only read the ads to find out what they want. Most of that reading leads nowhere.",
+      "So I designed Jobbagenten (Swedish for \"the job agent\") to do the reading for me, and to come to me only when it needs something only I can answer."]
+
+    },
+    {
+      h: "How it works",
+      body: [
+      "Everything follows one rule: the agent may never make things up. Every claim in an application must trace back to something I have written or confirmed — one invented skill is worse than no application at all. Because it may never guess, it has to ask."],
+
+      highlight: {
+        title: "Search, ask, check, learn",
+        items: [
+        "It searches. New ads from Platsbanken, Arbetsförmedlingen's job board, go through free rules first; the AI scores the rest and explains each score.",
+        "It asks. When an ad almost fits and one missing fact would decide it, the agent asks a short question.",
+        "It checks. A separate truth guard reviews every cover letter and CV before I see it, and by default nothing is sent without my approval.",
+        "It learns. Every answer, edit and \"this was relevant\" goes into its knowledge bank about me, and the next search uses it."]
+
+      },
+      image: { src: "assets/jobbagenten/truth-guard.png", alt: "The truth guard's verdict on a cover letter: rejected, with the reasons listed", caption: "The truth guard rejecting a draft. The letter claimed a design proposal and a portfolio link were attached — neither existed. Employer name blurred." },
+      note: "A match goes both ways. The agent doesn't only look for jobs I qualify for, but for jobs I actually want: my wants and stances are part of the score, and an ad that goes against them scores lower — with the reason spelled out."
+    },
+    {
+      h: "What I changed while using it",
+      body: [
+      "I built a first version of the whole flow in three days, then used it on my own job search for two weeks. Most of what I changed was about how the AI interprets information."],
+
+      stories: [
+      {
+        t: "Match against the profile, not the CV",
+        p: "At first, the agent matched ads against my CV. As the knowledge bank grew, it became a far better picture of me than the CV ever was. So now the agent always matches against the profile."
+      },
+      {
+        t: "Fewer questions over time",
+        p: "Early on, the agent asked a lot. Once the profile was rich enough, I no longer needed to answer much — and I had started getting matches I actually wanted, jobs I had read myself and some I applied for. So it now asks only when the answer decides a specific ad, and never the same thing twice."
+      },
+      {
+        t: "Near misses come with a reason",
+        p: "An ad that almost fits shouldn't just disappear. I wanted to judge for myself whether I'm missing it for something I could make up for. So near misses are shown with a short explanation of what's missing.",
+        img: { src: "assets/jobbagenten/near-miss.png", alt: "A job card scored 45, just under the threshold of 50, with a paragraph on what is missing", caption: "A near miss: 45 points, just under my threshold of 50, with what's missing spelled out." }
+      },
+      {
+        t: "A dial for how strict it is",
+        p: "Using it showed that the right number of ads depends on how closely they must match. So I added a setting I can tune myself, to get a sensible selection worth applying to.",
+        img: { src: "assets/jobbagenten/strictness.png", alt: "Settings card: autonomy level 1, match threshold 50 points, weekly cap 10 applications", caption: "How much the agent may do on its own: autonomy level, match threshold and a weekly cap." }
+      },
+      {
+        t: "Private stays private",
+        p: "While building it, I saw information travel between AI chats further than I wanted — and depending on the job, I want to share different things. So anything in my competence profile can be marked private: it still counts when the agent matches me against ads, but it never appears in a CV or a cover letter. And anything on my keep-private list is scrubbed from everything sent to the AI."
+      }]
+
+    },
+    {
+      h: "What it learned about me",
+      body: [
+      "The knowledge bank is what makes the matches personal. Most of it came from my own answers, not from my CV."],
+
+      figure: "knowledge"
+    },
+    {
+      h: "What it found",
+      body: [
+      "The point was never to see more ads, but to read fewer and better ones."],
+
+      figure: "funnel"
+    },
+    {
+      h: "How it was built",
+      body: [
+      "I wrote the product down as a spec before any code — principles, onboarding, how much freedom the agent gets, and a build order — and built it with Claude Code.",
+      "It costs nothing extra to run: Platsbanken's API is open, the data stays in a local database on my computer, and the AI runs on the Claude subscription I already have."],
+
+      tags: ["AI agent", "Trust", "Personalisation"]
+    },
+    {
+      h: "What's next",
+      body: [
+      "Today it works for one person. Before it can work for more, two things need solving: privacy, so that personal details are protected by meaning and not just by a word list, and cost, since many users would need a paid AI service instead of my own subscription."]
+
+    },
+    {
+      h: "What I learned",
+      body: [
+      "The hard part wasn't building the agent. It was getting the AI to interpret information the way I meant it — what counts as a match, when to ask, and what to leave out. That is where most of my design work went."]
+
+    }]
+
+  },
   inamo: {
+    year: "2025",
+    kind: "Research",
+    listTitle: "Mapping inamo's user-testing platform",
+    cubeLabel: "Research — inamo",
     eyebrow: "Research · 2025",
     title: "inamo — mapping a remote user-testing platform.",
     meta: [
@@ -128,11 +242,14 @@ const CASES = {
       "The final roadmap presented to the company included ten recommendations — eight of which were directly tied to the digital product. These highlighted which development initiatives should be prioritized moving forward.",
       "Thanks for reading.  — Leo"]
 
-    }],
+    }]
 
-    next: "aiportfolio"
   },
   aiportfolio: {
+    year: "2026",
+    kind: "Product",
+    listTitle: "AI portfolio redesign — rebuilt with Claude",
+    cubeLabel: "Product — AI portfolio redesign",
     eyebrow: "Product · 2026",
     title: "AI portfolio redesign — rebuilding this site with Claude.",
     meta: [
@@ -175,14 +292,169 @@ const CASES = {
       body: [
       "A portfolio I actually own, and a clearer picture of what AI can do in a design workflow. Honestly — it can handle a lot. But that's not a threat to the role, it's an opportunity: when AI absorbs the execution, designers get more time for the thing that actually drives better products — talking to users."]
 
-    }],
+    }]
 
-    next: "inamo"
   }
 };
 
+// Counts from Leo's own Jobbagenten database (22 Sep – 8 Oct 2026).
+// Only counts — no personal details.
+const KNOWLEDGE_MODEL = {
+  cv: 16, // 4 jobs + 3 educations + 9 skills in the uploaded CV
+  bank: 199, // items in the latest competence profile (version 6)
+  // Where the 110 roles, skills, projects and education came from (each has a source)
+  sources: [
+  { label: "from my own answers", n: 72, tone: "accent" },
+  { label: "cite my CV", n: 20, tone: "ink" },
+  { label: "from earlier texts — project write-ups, letters, conversations", n: 18, tone: "line" }],
+
+  // What's in it, in four groups (94 + 42 + 23 + 40 = 199)
+  parts: [
+  { label: "skills", n: 94, tone: "ink" },
+  { label: "ways of working", n: 42, tone: "mid" },
+  { label: "wants and stances", n: 23, tone: "accent" },
+  { label: "roles, projects, education and more", n: 40, tone: "line" }],
+
+  verified: [107, 110],
+  questions: [39, 47]
+};
+
+function KnowledgeModel() {
+  const m = KNOWLEDGE_MODEL;
+  const Stack = ({ items, label }) =>
+  <div className="kmodel__stack" role="img" aria-label={label}>
+      {items.map((p) =>
+    <div key={p.label} className={`kmodel__seg kmodel__seg--${p.tone}`} style={{ flexGrow: p.n }} data-tip={`${p.n} ${p.label}`} />
+    )}
+    </div>;
+
+  const Key = ({ items }) =>
+  <div className="kmodel__key-row">
+      {items.map((p) =>
+    <div key={p.label} className="kmodel__key-item">
+          <i className={`kmodel__chip kmodel__seg--${p.tone}`} />
+          <span><b>{p.n}</b> {p.label}</span>
+        </div>
+    )}
+    </div>;
+
+  return (
+    <figure className="kmodel" aria-label="How much Jobbagenten knows about me">
+      <div className="kmodel__compare">
+        <p className="kmodel__headline">Jobbagenten knows <b>over 12 times more</b> about me than my CV.</p>
+        <div className="kmodel__nest">
+          {(() => {
+            // Equal-area encoding: side grows with the square root of the count.
+            const big = 160, small = Math.round(big * Math.sqrt(m.cv / m.bank));
+            return (
+              <svg viewBox={`0 0 ${big + 2} ${big + 2}`} width={big + 2} height={big + 2} role="img"
+              aria-label={`${m.cv} facts before Jobbagenten, ${m.bank} facts with Jobbagenten`}>
+                <rect x="1" y="1" width={big} height={big} fill="var(--accent)" stroke="var(--ink)" strokeWidth="1" />
+                <rect x="1" y={big + 1 - small} width={small} height={small} fill="var(--ink)" />
+              </svg>);
+
+          })()}
+          <div className="kmodel__nest-key">
+            <div className="kmodel__key-item"><i className="kmodel__chip kmodel__seg--accent" /><span><b>{m.bank}</b> facts with Jobbagenten</span></div>
+            <div className="kmodel__key-item"><i className="kmodel__chip kmodel__seg--ink" /><span><b>{m.cv}</b> facts before Jobbagenten — my CV</span></div>
+            <div className="kmodel__nest-note">Area = number of facts.</div>
+          </div>
+        </div>
+      </div>
+
+      <div className="kmodel__block">
+        <h5 className="kmodel__h">Where they came from <span className="kmodel__h-note">· roles, skills, projects and education (110)</span></h5>
+        <Stack items={m.sources} label="Of 110 roles, skills, projects and education: 72 from my own answers, 20 cite my CV, 18 from earlier texts" />
+        <Key items={m.sources} />
+      </div>
+
+      <div className="kmodel__block">
+        <h5 className="kmodel__h">What's in it</h5>
+        <Stack items={m.parts} label="94 skills, 42 ways of working, 23 wants and stances, 40 roles, projects, education and more" />
+        <Key items={m.parts} />
+      </div>
+
+      <figcaption className="kmodel__cap">Counts from my own Jobbagenten database, 22 September – 8 October 2026.</figcaption>
+    </figure>);
+
+}
+
+// Ads in my own search (22 Sep – 8 Oct 2026): collected, assessed by the AI, shown to me.
+const FUNNEL_MODEL = { collected: 782, assessed: 196, shown: 25, matches: 7, near: 18 };
+
+function FunnelModel() {
+  const f = FUNNEL_MODEL;
+  const big = 200;
+  const side = (n) => Math.round(big * Math.sqrt(n / f.collected)); // equal-area encoding
+  const a = side(f.assessed), s = side(f.shown);
+  return (
+    <figure className="kmodel" aria-label="Out of 782 ads, it showed me 25">
+      <div className="kmodel__compare kmodel__compare--last">
+        <p className="kmodel__headline">Out of <b>782</b> ads, it showed me <b>25</b>.</p>
+        <div className="kmodel__nest">
+          <svg viewBox={`0 0 ${big + 2} ${big + 2}`} width={big + 2} height={big + 2} role="img"
+          aria-label={`${f.collected} ads collected, ${f.assessed} assessed by the AI, ${f.shown} shown to me`}>
+            <rect x="1" y="1" width={big} height={big} fill="var(--paper)" stroke="var(--ink)" strokeWidth="1" />
+            <rect x="1" y={big + 1 - a} width={a} height={a} fill="var(--fg-muted)" />
+            <rect x="1" y={big + 1 - s} width={s} height={s} fill="var(--accent)" stroke="var(--ink)" strokeWidth="1" />
+          </svg>
+          <div className="kmodel__nest-key">
+            <div className="kmodel__key-item"><i className="kmodel__chip kmodel__seg--line" /><span><b>{f.collected}</b> ads collected</span></div>
+            <div className="kmodel__key-item"><i className="kmodel__chip kmodel__seg--mid" /><span><b>{f.assessed}</b> assessed by the AI, most promising first</span></div>
+            <div className="kmodel__key-item"><i className="kmodel__chip kmodel__seg--accent" /><span><b>{f.shown}</b> worth reading — {f.matches} matches, {f.near} near matches</span></div>
+            <div className="kmodel__nest-note">Area = number of ads.</div>
+          </div>
+        </div>
+      </div>
+      <figcaption className="kmodel__cap">From my own Jobbagenten database, 22 September – 8 October 2026.</figcaption>
+    </figure>);
+
+}
+
+// The project's symbol: what my CV held (dark) inside what Jobbagenten knows (lime).
+// Equal-area encoding, same numbers as the knowledge model.
+function SquaresCover() {
+  const m = KNOWLEDGE_MODEL;
+  const big = 240, small = Math.round(big * Math.sqrt(m.cv / m.bank));
+  return (
+    <svg className="case__cover-art" viewBox={`0 0 ${big + 2} ${big + 2}`} role="img"
+    aria-label="A small dark square inside a large green square: my CV inside what Jobbagenten knows about me">
+      <rect x="1" y="1" width={big} height={big} fill="var(--accent)" stroke="var(--ink)" strokeWidth="1" />
+      <rect x="1" y={big + 1 - small} width={small} height={small} fill="var(--ink)" />
+    </svg>);
+
+}
+
+// A product screenshot, framed so it reads as an image of the UI:
+// a dark stage, a simple window bar, then the screen.
+function Shot({ img, story }) {
+  return (
+    <figure className={`case__shot${story ? " case__shot--story" : ""}`}>
+      <div className="case__shot-stage">
+        <div className="case__shot-window">
+          <div className="case__shot-bar" aria-hidden="true">
+            <span>Jobbagenten</span>
+            <svg className="case__shot-ctl" viewBox="0 0 138 28" width="138" height="28">
+              <path d="M18 14.5h10" />
+              <rect x="64.5" y="9.5" width="9" height="9" />
+              <path d="M110 10l9 9M119 10l-9 9" />
+            </svg>
+          </div>
+          <img src={img.src} alt={img.alt} loading="lazy" />
+        </div>
+      </div>
+      {img.caption && <figcaption>{img.caption}</figcaption>}
+    </figure>);
+
+}
+
+// The case after `id` in CASE_ORDER, wrapping round to the first.
+const nextCaseId = (id) => CASE_ORDER[(CASE_ORDER.indexOf(id) + 1) % CASE_ORDER.length];
+
 function CaseStudy({ id, onNavigate }) {
-  const c = CASES[id] || CASES.inamo;
+  const caseId = CASES[id] ? id : CASE_ORDER[0];
+  const c = CASES[caseId];
+  const next = nextCaseId(caseId);
   return (
     <article className="case">
       <div className="case__eyebrow">{c.eyebrow}</div>
@@ -191,12 +463,21 @@ function CaseStudy({ id, onNavigate }) {
         {c.meta.map(([k, v], i) =>
         <div key={i}>
             <span className="case__meta-key">{k}</span>
-            <span className="case__meta-val">{v}</span>
+            <span className="case__meta-val">
+              {v && v.href ?
+            <a href={v.href} target="_blank" rel="noopener">{v.label}</a> :
+            v}
+            </span>
           </div>
         )}
       </div>
 
-      <div className={`case__cover case__cover--${c.cover}`}>Cover placeholder · {c.eyebrow}</div>
+      <div className={`case__cover case__cover--${c.cover}`}>
+        {c.coverArt === "squares" ? <SquaresCover /> :
+        c.coverImg ?
+        <img src={c.coverImg} alt={c.coverAlt || ""} /> :
+        <>Cover placeholder · {c.eyebrow}</>}
+      </div>
 
       {c.sections.map((s, i) =>
       <section className="case__section" key={i}>
@@ -208,6 +489,24 @@ function CaseStudy({ id, onNavigate }) {
               <ul>{s.highlight.items.map((it, k) => <li key={k}>{it}</li>)}</ul>
             </div>
         }
+          {s.image && <Shot img={s.image} />}
+          {s.stories &&
+        <div className="case__stories">
+              {s.stories.map((st, k) =>
+          <div className="case__story" key={k}>
+                  <span className="case__story-n">{String(k + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h4>{st.t}</h4>
+                    <p>{st.p}</p>
+                  </div>
+                  {st.img && <Shot img={st.img} story />}
+                </div>
+          )}
+            </div>
+        }
+          {s.note && <p className="case__note">{s.note}</p>}
+          {s.figure === "knowledge" && <KnowledgeModel />}
+          {s.figure === "funnel" && <FunnelModel />}
           {s.quote &&
         <blockquote className="case__quote">
               "{s.quote.text}"
@@ -224,10 +523,10 @@ function CaseStudy({ id, onNavigate }) {
         </section>
       )}
 
-      <a className="case__next" onClick={() => onNavigate("case", c.next)}>
+      <a className="case__next" onClick={() => onNavigate("case", next)}>
         <div>
           <span className="case__next-key">Next case</span>
-          <span className="case__next-title">{CASES[c.next]?.title.split(" — ")[0]}</span>
+          <span className="case__next-title">{CASES[next].title.split(" — ")[0]}</span>
         </div>
         <span style={{ fontSize: 28 }}>→</span>
       </a>
@@ -240,9 +539,7 @@ function CaseStudy({ id, onNavigate }) {
 // ============================================================
 
 function WorkIndex({ onNavigate }) {
-  const cases = [
-  { id: "inamo", year: "2025", kind: "Research", title: "Mapping inamo's user-testing platform" },
-  { id: "aiportfolio", year: "2026", kind: "Product", title: "AI portfolio redesign — rebuilt with Claude" }];
+  const cases = CASE_ORDER.map((id) => ({ id, year: CASES[id].year, kind: CASES[id].kind, title: CASES[id].listTitle }));
 
   return (
     <div style={{ maxWidth: 1080, margin: "0 auto", padding: "clamp(40px, 6vw, 96px) var(--gutter)" }}>
@@ -348,4 +645,4 @@ function Resume() {
 
 }
 
-Object.assign(window, { Landing, About, CaseStudy, WorkIndex, Resume });
+Object.assign(window, { Landing, About, CaseStudy, WorkIndex, Resume, CASES, CASE_ORDER });

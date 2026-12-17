@@ -484,6 +484,7 @@ body { min-height: 100vh; }
   text-transform: uppercase;
   color: var(--fg-muted);
 }
+.case__cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .case__cover--lav { background: var(--paper-deep); }
 .case__cover--accent { background: var(--accent); color: var(--ink); }
 .case__cover--ink { background: var(--ink); color: var(--paper); }
@@ -671,3 +672,85 @@ body { min-height: 100vh; }
   .topnav__menu { justify-content: flex-start; }
   .topnav__toggle { padding: 10px 13px; font-size: 12px; }
 }
+
+/* ---------- Knowledge model (Jobbagenten case figure) ---------- */
+.kmodel { margin: 32px 0 0; padding: 40px; background: var(--paper-deep); display: flex; flex-direction: column; gap: 0; }
+.kmodel__compare { display: flex; flex-direction: column; gap: 24px; padding-bottom: 36px; }
+.kmodel__headline { margin: 0; font-size: 24px; line-height: 1.25; letter-spacing: -0.3px; }
+.kmodel__headline b { font-weight: 500; }
+.kmodel__nest { display: flex; align-items: flex-end; gap: 24px; }
+.kmodel__nest svg { flex: none; }
+.kmodel__nest-key { display: flex; flex-direction: column; gap: 10px; font-size: var(--fs-small); }
+.kmodel__nest-note { margin: 4px 0 0; font-size: var(--fs-micro); color: var(--fg-muted); }
+.kmodel__pair { display: flex; flex-direction: column; gap: 6px; }
+.kmodel__pair-row { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: 12px; }
+.kmodel__pair-label { font-size: var(--fs-small); color: var(--fg-muted); }
+.kmodel__pair-track { display: flex; align-items: center; gap: 8px; height: 28px; position: relative; }
+.kmodel__pair-track .kmodel__seg { height: 100%; }
+.kmodel__pair-val { font-size: var(--fs-small); white-space: nowrap; }
+.kmodel__pair-val--in { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-weight: 500; }
+.kmodel__line { display: grid; grid-template-columns: 64px 200px 1fr; align-items: center; gap: 12px; }
+.kmodel__big { font-size: 32px; line-height: 1; letter-spacing: -1px; font-variant-numeric: tabular-nums; }
+.kmodel__what { font-size: var(--fs-small); color: var(--fg-muted); }
+.kmodel__track { height: 12px; }
+.kmodel__h { font-size: var(--fs-micro); letter-spacing: var(--tr-wide); text-transform: uppercase; color: var(--fg-muted); font-weight: 500; margin: 0 0 14px; }
+.kmodel__block { border-top: 1px solid var(--line-soft); padding: 32px 0 36px; }
+.kmodel__h-note { text-transform: none; letter-spacing: 0; }
+.kmodel__stack { display: flex; gap: 2px; height: 28px; }
+.kmodel__seg { height: 100%; position: relative; }
+.kmodel__seg--ink { background: var(--ink); }
+.kmodel__seg--mid { background: var(--fg-muted); }
+.kmodel__seg--accent { background: var(--accent); box-shadow: inset 0 0 0 1px var(--ink); }
+.kmodel__seg--line { background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); }
+.kmodel__key-row { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 14px; font-size: var(--fs-small); }
+.kmodel__key-item { display: inline-flex; align-items: center; gap: 8px; }
+.kmodel__key-item b { font-weight: 500; }
+.kmodel__chip { display: inline-block; width: 12px; height: 12px; flex: none; }
+.kmodel__foot { margin: 0; padding-top: 28px; border-top: 1px solid var(--ink); font-size: var(--fs-small); color: var(--fg-muted); line-height: 1.5; }
+.kmodel__foot b { color: var(--fg); font-weight: 500; }
+.kmodel__cap { font-size: var(--fs-micro); color: var(--fg-muted); margin-top: 12px; }
+.kmodel [data-tip]:hover::after {
+  content: attr(data-tip); position: absolute; left: 0; bottom: calc(100% + 6px);
+  background: var(--ink); color: var(--paper); font-size: var(--fs-micro);
+  padding: 6px 8px; white-space: nowrap; z-index: 2; pointer-events: none;
+}
+.kmodel__seg:hover { opacity: .85; }
+@media (max-width: 640px) {
+  .kmodel { padding: 24px; }
+  .kmodel__block { padding: 28px 0 32px; }
+  .kmodel__compare { padding-bottom: 32px; }
+  .kmodel__nest { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .kmodel__line { grid-template-columns: 52px 1fr; }
+  .kmodel__line .kmodel__track { grid-column: 1 / -1; }
+  .kmodel__key-row { flex-direction: column; }
+}
+
+.kmodel__compare--last { padding-bottom: 0; }
+.case__note { margin: 24px 0 0; padding: 20px 24px; border-left: 4px solid var(--ink); background: var(--paper); font-size: var(--fs-body); line-height: 1.5; }
+
+/* Cover art (Jobbagenten squares) */
+.case__cover-art { height: 62%; width: auto; display: block; }
+.case__cover:has(.case__cover-art) { display: flex; align-items: center; justify-content: center; }
+
+/* Decision stories */
+.case__stories { margin-top: 24px; display: flex; flex-direction: column; }
+.case__story { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line-soft); }
+.case__story:last-child { border-bottom: 1px solid var(--line-soft); }
+.case__story-n { font-size: var(--fs-small); color: var(--fg-muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.case__story h4 { margin: 0 0 6px; font-size: 18px; font-weight: 500; }
+.case__section .case__story p { margin: 0; }
+
+/* Product screenshots in case studies: wider than the text, on a dark stage */
+.case__shot {
+  margin: 32px 0 8px;
+  width: min(calc(100vw - 2 * var(--gutter)), calc(900px - 2 * var(--gutter)));
+}
+.case__shot-stage { background: var(--ink); padding: clamp(16px, 4vw, 48px); }
+.case__shot-window { background: var(--paper); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
+.case__shot-bar { display: flex; align-items: center; justify-content: space-between; height: 28px; padding-left: 12px; background: var(--paper-deep); border-bottom: 1px solid var(--line-soft); }
+.case__shot-bar span { font-size: var(--fs-micro); color: var(--fg-muted); }
+.case__shot-ctl { flex: none; display: block; }
+.case__shot-ctl path, .case__shot-ctl rect { fill: none; stroke: var(--fg-muted); stroke-width: 1; }
+.case__shot img { width: 100%; height: auto; display: block; }
+.case__shot figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--fg-muted); line-height: 1.4; max-width: 640px; }
+.case__story .case__shot--story { grid-column: 1 / -1; margin-top: 12px; }

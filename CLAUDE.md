@@ -57,6 +57,15 @@ above it in `index.html`.
 If you add a shared `styles` object in a Babel file, give it a unique name
 (`cubeStyles`, not `styles`) — globals with the same name collide across files.
 
+### Case studies
+
+All case content lives in `CASES` in `pages.jsx`. `CASE_ORDER` (same file) is the
+single list that decides which cases show and in what order — the Work page, the
+cube's projects face and the "Next case" links all read from it. To add a case:
+add an entry to `CASES` (with `year`, `kind`, `listTitle`, `cubeLabel`) and its id to
+`CASE_ORDER`. A meta value can be a link: `["Live", { label, href }]`. Set
+`coverImg` (and `coverAlt`) on a case to replace its cover placeholder.
+
 ### Routing
 
 Hash-based, handled in `app.jsx`: `#about`, `#work`, `#case/inamo`, `#resume`,

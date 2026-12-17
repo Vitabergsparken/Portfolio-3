@@ -42,9 +42,9 @@ function FrontFace() {
 }
 
 function ProjectsFace({ onNavigate }) {
-  const items = [
-  { id: "inamo", label: "Research — inamo" },
-  { id: "aiportfolio", label: "Product — AI portfolio redesign" }];
+  // CASES / CASE_ORDER come from pages.jsx (loaded after this file, but
+  // read here at render time, when every script has run).
+  const items = window.CASE_ORDER.map((id) => ({ id, label: window.CASES[id].cubeLabel }));
 
   return <>
     <div className="cube__corner">Selected work · 02 / 06</div>
