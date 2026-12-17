@@ -134,9 +134,10 @@ const CASES = {
     {
       h: "How it was built",
       body: [
-      "I wrote the station down as a brief before any code — hard rules, roles and a glossary of radio words — and built it with Claude Code in four days, in time for a release night on 4 November.",
+      "I sketched the listener page first, in Skiss — a small drag-and-drop tool I made for simple sketches, when I just need to show something quickly. It lets me work faster: no opening Figma in the middle of a conversation with Claude, and Claude can draw back in the same sketch. Then I wrote the station down as a brief — hard rules, roles and a glossary of radio words — and built it with Claude Code in four days, in time for a release night on 4 November.",
       "It runs on a small rented server and a domain. The music streams from YouTube to each listener and the voices ran on LiveKit's free tier, so nothing else costs money. A bonus: Discord music bots tend to break after updates. Here, the music is just a browser tab, so I can book a friend and they can host the show themselves."],
 
+      image: { window: "Skiss", src: "assets/slashtrain/first-sketch.png", alt: "A grey wireframe of the listener page: ON AIR light, logo, host and DJ tiles, a dock with the 200 × 200 YouTube player, faders and emoji, and the chat on the right", caption: "The sketch the build started from, made in Skiss." },
       tags: ["Real-time sync", "Radio", "Low cost"]
     },
     {
