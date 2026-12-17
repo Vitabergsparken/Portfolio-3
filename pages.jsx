@@ -119,7 +119,7 @@ const CASES = {
       {
         t: "Autopilot is a waiting room",
         p: "I'd rather hear one person's set than a playlist everyone voted for — not everyone can like the same music. But opening the page to silence is worse than either. So when nobody is on, listeners suggest and vote for playlists, which a host approves first. It's the waiting room: as soon as a DJ's set starts, it takes over.",
-        img: { window: "slashtra.in", src: "assets/slashtrain/autopilot.jpg", alt: "The listener page with the AUTOPILOT tab open: the house rotation playing and a list of playlists to vote for", caption: "Autopilot: what plays until the next block, and the playlists listeners can vote for." }
+        img: { window: "slashtra.in", src: "assets/slashtrain/autopilot.jpg", alt: "The listener page with the AUTOPILOT tab open: the house rotation playing and a list of playlists to vote for", caption: "Autopilot on the listener page: something always plays when nobody is on air, and listeners can vote for the next playlist." }
       },
       {
         t: "Call-ins through a switchboard people already know",
