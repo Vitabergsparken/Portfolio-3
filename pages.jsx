@@ -723,7 +723,7 @@ function Resume() {
 
         <div className="resume__entry">
           <h3>inamo (Feedbackfrog) — Market and user-research</h3>
-          <span className="when">February 2024 – May 2025</span>
+          <span className="when">February 2025 – May 2025</span>
           <p>Mapped products and markets to create prioritized roadmaps based on ROI, usability, and user insights, providing direction for continued product development.</p>
         </div>
 

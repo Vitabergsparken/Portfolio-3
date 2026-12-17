@@ -55,7 +55,7 @@ function ProjectsFace({ onNavigate }) {
         </li>
       )}
     </ul>
-    <div className="cube__sub">2024— 2026</div>
+    <div className="cube__sub">2025 — 2026</div>
   </>;
 }
 
@@ -99,7 +99,7 @@ function StatusFace() {
     <div className="cube__corner">Status · 06 / 06</div>
     <div>
       <p className="cube__big" style={{ fontSize: 40 }}>Currently<br />open to<br />positions.</p>
-      <p style={{ marginTop: 16, fontSize: 14, lineHeight: 1.4 }}>Including various design roles<br />from May 2026.</p>
+      <p style={{ marginTop: 16, fontSize: 14, lineHeight: 1.4 }}>Including various design roles<br />from December 2026.</p>
     </div>
     <div className="cube__sub">Available</div>
   </>;
