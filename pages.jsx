@@ -78,8 +78,14 @@ const CASES = {
     ["Live", { label: "slashtra.in", href: "https://slashtra.in" }]],
 
     cover: "ink",
-    coverImg: "assets/slashtrain/player.jpg",
-    coverAlt: "The slashtra.in listener page: a clear jelly player around the YouTube video, faders and emoji, the ON AIR plate and the chat",
+    coverLive: {
+      src: "https://slashtra.in",
+      title: "slashtra.in, live",
+      window: "slashtra.in · live",
+      button: "Tune in to the radio here",
+      note: "Nothing loads until you press. Here the music doesn't start by itself: after ACCEPT & TUNE IN, press the YouTube player.",
+      caption: "The real station, not a recording. On slashtra.in itself the music starts as soon as you accept."
+    },
     sections: [
     {
       h: "The problem",
@@ -87,20 +93,6 @@ const CASES = {
       "I built slashtra.in because I like the radio format, and because it was fun. For me, music is less about listening and more about sharing. I prefer sets where a person has picked the tracks: it's more personal, more fun, and usually a better experience than whatever is played the most.",
       "In the old mixes from UK underground radio that I listen to, people call in and the host sends greetings. I miss that. Broadcasting on FM takes licences, but that was never the point. The question was: how can anyone run a station like that, as cheaply as possible?"]
 
-    },
-    {
-      h: "Tune in",
-      body: [
-      "The station is live. You can open it right here and land on the same welcome card as every listener. If nobody is on air, you'll hear autopilot."],
-
-      live: {
-        src: "https://slashtra.in",
-        title: "slashtra.in, live",
-        window: "slashtra.in · live",
-        button: "Open the radio here",
-        note: "Nothing loads until you press. The music plays from YouTube, with sound.",
-        caption: "The real station, not a recording."
-      }
     },
     {
       h: "How it works",
@@ -549,6 +541,7 @@ function LiveFrame({ live }) {
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture" /> :
 
           <div className="case__live-poster">
+              {live.poster && <img src={live.poster} alt="" />}
               <button type="button" className="pds-btn pds-btn--accent" onClick={() => setOn(true)}>{live.button}</button>
               <p>{live.note}</p>
             </div>
@@ -601,12 +594,13 @@ function CaseStudy({ id, onNavigate }) {
         )}
       </div>
 
+      {c.coverLive ? <LiveFrame live={c.coverLive} /> :
       <div className={`case__cover case__cover--${c.cover}`}>
         {c.coverArt === "squares" ? <SquaresCover /> :
         c.coverImg ?
         <img src={c.coverImg} alt={c.coverAlt || ""} /> :
         <>Cover placeholder · {c.eyebrow}</>}
-      </div>
+      </div>}
 
       {c.sections.map((s, i) =>
       <section className="case__section" key={i}>
