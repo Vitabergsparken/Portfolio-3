@@ -60,9 +60,103 @@ function About({ onNavigate }) {
 
 // Order of the cases everywhere: Work page, cube, and "Next case" links.
 // To reorder, add or remove a case, change this list only.
-const CASE_ORDER = ["jobbagenten", "inamo", "aiportfolio"];
+const CASE_ORDER = ["jobbagenten", "slashtrain", "inamo", "aiportfolio"];
 
 const CASES = {
+  slashtrain: {
+    year: "2026",
+    kind: "Product",
+    listTitle: "slashtra.in — an underground radio station anyone can run for the price of a server and a domain",
+    cubeLabel: "Product — slashtra.in",
+    eyebrow: "Product · 2026",
+    title: "slashtra.in — an underground radio station anyone can run for the price of a server and a domain.",
+    meta: [
+    ["Role", "Designer + builder"],
+    ["Tools", "Claude Code, SvelteKit, Discord"],
+    ["Year", "Nov 2026"],
+    ["Running cost", "Server + domain"],
+    ["Live", { label: "slashtra.in", href: "https://slashtra.in" }]],
+
+    cover: "ink",
+    coverImg: "assets/slashtrain/player.jpg",
+    coverAlt: "The slashtra.in listener page: a clear jelly player around the YouTube video, faders and emoji, the ON AIR plate and the chat",
+    sections: [
+    {
+      h: "The problem",
+      body: [
+      "I built slashtra.in because I like the radio format, and because it was fun. For me, music is less about listening and more about sharing. I prefer sets where a person has picked the tracks: it's more personal, more fun, and usually a better experience than whatever is played the most.",
+      "In the old mixes from UK underground radio that I listen to, people call in and the host sends greetings. I miss that. Broadcasting on FM takes licences, but that was never the point. The question was: how can anyone run a station like that, as cheaply as possible?"]
+
+    },
+    {
+      h: "Tune in",
+      body: [
+      "The station is live. You can open it right here and land on the same welcome card as every listener. If nobody is on air, you'll hear autopilot."],
+
+      live: {
+        src: "https://slashtra.in",
+        title: "slashtra.in, live",
+        window: "slashtra.in · live",
+        button: "Open the radio here",
+        note: "Nothing loads until you press. The music plays from YouTube, with sound.",
+        caption: "The real station, not a recording."
+      }
+    },
+    {
+      h: "How it works",
+      body: [
+      "The station never plays the music itself. Each listener's own YouTube player does, in sync with everyone else, so the music never passes through my server."],
+
+      highlight: {
+        title: "A clock, the music and the voices",
+        items: [
+        "The clock. A small server keeps one timeline: what's playing and since when. Every page follows it, so everyone hears the same track at the same second, and a late joiner lands mid-track, like tuning in.",
+        "The music. Tracks are YouTube links, played in the official YouTube player on each listener's page, with a fade between tracks.",
+        "The voices. Hosts and callers talk in Discord. A bot carries only their voices to the website, and the music dips while someone talks."]
+
+      },
+      image: { window: "slashtra.in · studio", src: "assets/slashtrain/running-order.png", alt: "The host desk's running order: DJ sets, an interview and call-ins, each with its length, and a button to start the programme", caption: "The host desk, where a programme is planned as a running order and DJs are booked. It's the part of the design I'm least happy with (see what I learned). Shown with the built-in example programme." },
+      note: "Everything is modelled on a real radio station: programmes, hosts, DJs, a schedule and an ON AIR light. When I was unsure, I asked how a real station would do it."
+    },
+    {
+      h: "Decisions that protect the selection",
+      body: [
+      "Most of my decisions were about one thing: keeping the music a person's own choice, not an algorithm's."],
+
+      stories: [
+      {
+        t: "Autopilot is a waiting room",
+        p: "I'd rather hear one person's set than a playlist everyone voted for — not everyone can like the same music. But opening the page to silence is worse than either. So when nobody is on, listeners suggest and vote for playlists, which a host approves first. It's the waiting room: as soon as a DJ's set starts, it takes over.",
+        img: { window: "slashtra.in", src: "assets/slashtrain/autopilot.jpg", alt: "The listener page with the AUTOPILOT tab open: the house rotation playing and a list of playlists to vote for", caption: "Autopilot: what plays until the next block, and the playlists listeners can vote for." }
+      },
+      {
+        t: "Call-ins through a switchboard people already know",
+        p: "The first plan had three Discord channels: open mic, closed mic and a waiting room. I wanted the host to make sure people call in for the right reason, and I wanted someone who had never used the radio to take calls in a way they already know. So the line became four voice channels in a row — calling, waiting room, ready for stage, live mic — and the host drags callers from one to the next, as in any Discord server. The website follows along and shows listeners who is on air."
+      },
+      {
+        t: "Three extra tracks, no more",
+        p: "At first, a DJ couldn't add anything once the set had started. But a DJ may miss a song, or want to play a listener's request. So a DJ can now add three tracks during a set, and the host can grant one more at a time. The cap is there because I want a prepared, personal selection — not someone booking a slot and letting autoplay or a ready-made playlist run, and not anything that isn't music."
+      }]
+
+    },
+    {
+      h: "How it was built",
+      body: [
+      "I wrote the station down as a brief before any code — hard rules, roles and a glossary of radio words — and built it with Claude Code in four days, in time for a release night on 4 November.",
+      "It runs on a small rented server and a domain. The music streams from YouTube to each listener and the voices ran on LiveKit's free tier, so nothing else costs money. A bonus: Discord music bots tend to break after updates. Here, the music is just a browser tab, so I can book a friend and they can host the show themselves."],
+
+      tags: ["Real-time sync", "Radio", "Low cost"]
+    },
+    {
+      h: "What I learned",
+      body: [
+      "The technology worked. What I learned is that a radio lives on its selection and on the people in it. I prefer listening to radio over running it, and a station only gets interesting to me when it plays music that I and the people around me like.",
+      "That's why the part I'm most pleased with is how open it is: it costs almost nothing to run, and the hosts work in Discord, which they already know — so someone else could run the station with their own people.",
+      "The call-ins worked because they borrowed a pattern people already know. The studio, where hosts plan programmes and play music, didn't — it asks them to learn something new, and it's the part I'm least happy with. If I did it again, I would model it on a widely used music program, so hosts have a familiar pattern to lean on."]
+
+    }]
+
+  },
   jobbagenten: {
     year: "2026",
     kind: "Product",
@@ -427,19 +521,54 @@ function SquaresCover() {
 
 // A product screenshot, framed so it reads as an image of the UI:
 // a dark stage, a simple window bar, then the screen.
+// The window title bar drawn above screenshots and the live embed.
+function ShotBar({ label }) {
+  return (
+    <div className="case__shot-bar" aria-hidden="true">
+      <span>{label}</span>
+      <svg className="case__shot-ctl" viewBox="0 0 138 28" width="138" height="28">
+        <path d="M18 14.5h10" />
+        <rect x="64.5" y="9.5" width="9" height="9" />
+        <path d="M110 10l9 9M119 10l-9 9" />
+      </svg>
+    </div>);
+
+}
+
+// A live site inside the case, loaded only when the reader presses the button, so nothing from
+// the site (or anything it embeds) loads before then.
+function LiveFrame({ live }) {
+  const [on, setOn] = useStateP(false);
+  return (
+    <figure className="case__shot case__live">
+      <div className="case__shot-stage">
+        <div className="case__shot-window">
+          <ShotBar label={live.window} />
+          {on ?
+          <iframe className="case__live-frame" src={live.src} title={live.title}
+          allow="autoplay; encrypted-media; fullscreen; picture-in-picture" /> :
+
+          <div className="case__live-poster">
+              <button type="button" className="pds-btn pds-btn--accent" onClick={() => setOn(true)}>{live.button}</button>
+              <p>{live.note}</p>
+            </div>
+          }
+        </div>
+      </div>
+      <figcaption>
+        {live.caption}{" "}
+        <a href={live.src} target="_blank" rel="noopener">Open it in a new tab</a>
+      </figcaption>
+    </figure>);
+
+}
+
 function Shot({ img, story }) {
   return (
     <figure className={`case__shot${story ? " case__shot--story" : ""}`}>
       <div className="case__shot-stage">
         <div className="case__shot-window">
-          <div className="case__shot-bar" aria-hidden="true">
-            <span>Jobbagenten</span>
-            <svg className="case__shot-ctl" viewBox="0 0 138 28" width="138" height="28">
-              <path d="M18 14.5h10" />
-              <rect x="64.5" y="9.5" width="9" height="9" />
-              <path d="M110 10l9 9M119 10l-9 9" />
-            </svg>
-          </div>
+          <ShotBar label={img.window || "Jobbagenten"} />
           <img src={img.src} alt={img.alt} loading="lazy" />
         </div>
       </div>
@@ -490,6 +619,7 @@ function CaseStudy({ id, onNavigate }) {
             </div>
         }
           {s.image && <Shot img={s.image} />}
+          {s.live && <LiveFrame live={s.live} />}
           {s.stories &&
         <div className="case__stories">
               {s.stories.map((st, k) =>
