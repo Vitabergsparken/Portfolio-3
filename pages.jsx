@@ -177,17 +177,11 @@ const CASES = {
     {
       h: "How it works",
       body: [
-      "Everything follows one rule: the agent may never make things up. Every claim in an application must trace back to something I have written or confirmed — one invented skill is worse than no application at all. Because it may never guess, it has to ask."],
+      "Simple rules sort out the obvious no's. Then it checks each new ad against what it knows about me."],
 
-      highlight: {
-        title: "Search, ask, check, learn",
-        items: [
-        "It searches. New ads from Platsbanken, Arbetsförmedlingen's job board, go through free rules first; the AI scores the rest and explains each score.",
-        "It asks. When an ad almost fits and one missing fact would decide it, the agent asks a short question.",
-        "It checks. A separate truth guard reviews every cover letter and CV before I see it, and by default nothing is sent without my approval.",
-        "It learns. Every answer, edit and \"this was relevant\" goes into its knowledge bank about me, and the next search uses it."]
-
-      },
+      loop: true,
+      afterLoop: [
+      "One rule: it never makes things up. A truth check reads every CV and letter before I see it."],
       image: { src: "assets/jobbagenten/truth-guard.png", alt: "The truth guard's verdict on a cover letter: rejected, with the reasons listed", caption: "The truth guard rejecting a draft. The letter claimed a design proposal and a portfolio link were attached — neither existed. Employer name blurred." },
       note: "A match goes both ways. The agent doesn't only look for jobs I qualify for, but for jobs I actually want: my wants and stances are part of the score, and an ad that goes against them scores lower — with the reason spelled out."
     },
@@ -468,6 +462,97 @@ function KnowledgeModel() {
 
 }
 
+// How it sorts new ads: check the fit against what it knows about me; a gap
+// becomes a question, and my answer goes back into what it knows.
+//
+// Real text in a CSS grid, so it reflows: wide screens show the sideways flow,
+// narrow screens (styles.css, max-width 720px) a tall one. The lines are drawn
+// cell by cell: each connector is a grid cell holding line pieces placed in %
+// of that cell, so a line through a column always lands on the same x.
+// Piece: ["h", y, x1, x2, dashed] | ["v", x, y1, y2, dashed] | ["a", dir, x, y]
+const KLOOP_LINES = {
+  // wide: cols 1 ads · 2 gap · 3 check · 4 rail · 5 ways · 6 gap · 7 question
+  //       rows 1 knows · 3 fits · 5 can't judge · 7 doesn't fit (even = gaps)
+  wide: [
+  [1, 3, [["h", 50, 50, 100], ["v", 50, 50, 100]]], // knows → down to check
+  [1, 4, [["h", 50, 0, 100]]],
+  ["2 / 5", 3, [["v", 50, 0, 100], ["a", "down", 50, 100]]],
+  [3, 4, [["v", 50, 50, 100], ["h", 50, 50, 100], ["a", "right", 100, 50]]], // the rail
+  [4, 4, [["v", 50, 0, 100]]],
+  [5, 4, [["v", 50, 0, 100], ["h", 50, 0, 100], ["a", "right", 100, 50]]],
+  [6, 4, [["v", 50, 0, 100]]],
+  [7, 4, [["v", 50, 0, 50], ["h", 50, 50, 100], ["a", "right", 100, 50]]],
+  [1, 6, [["h", 50, 0, 100], ["a", "left", 0, 50]]], // answer back into knows
+  [3, 6, [["h", 50, 0, 100, true]]], // fits → question, dashed
+  [5, 6, [["h", 50, 0, 100], ["a", "right", 100, 50]]],
+  [1, 7, [["h", 50, 0, 85], ["v", 85, 50, 100]]],
+  [2, 7, [["v", 85, 0, 100]]],
+  [3, 7, [["v", 85, 0, 100], ["h", 50, 0, 25, true], ["v", 25, 50, 100, true]]],
+  [4, 7, [["v", 85, 0, 100], ["v", 25, 0, 100, true], ["a", "down", 25, 100]]]],
+  // narrow: cols 1 rail · 2 stub · 3 boxes · 4 dashed lane · 5 way back
+  //         rows 1 knows · 3 check · 5 fits · 7 can't judge · 9 question · 11 doesn't fit
+  narrow: [
+  [1, 4, [["h", 50, 0, 100], ["a", "left", 0, 50]]],
+  [1, 5, [["h", 50, 0, 50], ["v", 50, 50, 100]]],
+  [2, 1, [["v", 50, 0, 100], ["a", "down", 50, 100]]],
+  ["2 / 9", 5, [["v", 50, 0, 100]]],
+  ["4 / 11", 1, [["v", 50, 0, 100]]],
+  [5, 2, [["h", 50, 0, 100], ["a", "right", 100, 50]]],
+  [5, 4, [["h", 50, 0, 50, true], ["v", 50, 50, 100, true]]],
+  ["6 / 9", 4, [["v", 50, 0, 100, true]]],
+  [7, 2, [["h", 50, 0, 100], ["a", "right", 100, 50]]],
+  [8, 3, [["v", "24px", 0, 100], ["a", "down", "24px", 100]]],
+  [9, 4, [["v", 50, 0, 30, true], ["h", 30, 0, 50, true], ["a", "left", 0, 30], ["h", 70, 0, 100]]],
+  [9, 5, [["v", 50, 0, 70], ["h", 70, 0, 50]]],
+  [11, 1, [["v", 50, 0, 50]]],
+  [11, 2, [["h", 50, 0, 100], ["a", "right", 100, 50]]]]
+};
+
+function KloopLines({ which }) {
+  const at = (v) => typeof v === "number" ? `${v}%` : v;
+  const upTo = (v) => `calc(100% - ${at(v)})`;
+  return KLOOP_LINES[which].map(([row, col, pieces], i) =>
+  <div key={i} className={`kloop__c kloop__c--${which}`} style={{ gridRow: row, gridColumn: col }}>
+      {pieces.map(([k, a, b, c, dash], j) =>
+    k === "h" ? <i key={j} className={`kloop__h${dash ? " kloop__dash" : ""}`} style={{ top: at(a), left: at(b), right: upTo(c) }} /> :
+    k === "v" ? <i key={j} className={`kloop__v${dash ? " kloop__dash" : ""}`} style={{ left: at(a), top: at(b), bottom: upTo(c) }} /> :
+    <i key={j} className={`kloop__head kloop__head--${a}`} style={{ left: at(b), top: at(c) }} />
+    )}
+    </div>
+  );
+}
+
+function LoopModel() {
+  const box = (cls, title, text) =>
+  <div className={`kloop__box kloop__box--${cls}`}>
+      <span className="kloop__title">{title}</span>
+      {text && <span className="kloop__small">{text}</span>}
+    </div>;
+  return (
+    <figure className="kmodel kloop" aria-label="How Jobbagenten sorts new ads">
+      <p className="kloop__sr">New ads are checked for fit against what it knows about me. A fit becomes a tailored CV and letter for me to approve. If it can't judge an ad yet, it has found a gap in what it knows about me, and it asks me about the gap; a good fit with a gap is asked about first too. My answer fills the gap and goes back into what it knows about me. Ads that don't fit are set aside, and I can still see why.</p>
+      <div className="kloop__grid" aria-hidden="true">
+        {box("knows", "What it knows about me", "CV, letters, projects, wants, answers")}
+        <div className="kloop__in">
+          <div className="kloop__box kloop__box--check"><span className="kloop__title">Check the fit</span></div>
+          <div className="kloop__adsarrow" />
+          <div className="kloop__box kloop__box--ads"><span className="kloop__small">New ads</span></div>
+        </div>
+        {box("fits", "Fits", "Tailored CV + letter, for me to approve")}
+        {box("cant", "Can't judge it yet", "It finds a gap in what it knows about me")}
+        {box("dsnt", "Doesn't fit", "Set aside, I can still see why")}
+        <div className="kloop__box kloop__box--ask">
+          <span className="kloop__title">It asks me about the gap</span>
+          <span className="kloop__title">My answer fills it</span>
+        </div>
+        <span className="kloop__note">a gap? it asks first</span>
+        <KloopLines which="wide" />
+        <KloopLines which="narrow" />
+      </div>
+    </figure>);
+
+}
+
 // Ads in my own search (22 Sep – 8 Oct 2026): collected, assessed by the AI, shown to me.
 const FUNNEL_MODEL = { collected: 782, assessed: 196, shown: 25, matches: 7, near: 18 };
 
@@ -610,6 +695,8 @@ function CaseStudy({ id, onNavigate }) {
           <h2>{s.h}</h2>
           {s.lead && <h3 className="case__lead">{s.lead}</h3>}
           {s.body.map((p, j) => <p key={j}>{p}</p>)}
+          {s.loop && <LoopModel />}
+          {s.afterLoop && s.afterLoop.map((p, j) => <p key={`after-${j}`} className="case__after-model">{p}</p>)}
           {s.highlight &&
         <div className="case__highlight" style={{ marginTop: 24 }}>
               <h4>{s.highlight.title}</h4>
