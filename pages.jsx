@@ -89,6 +89,7 @@ const CASES = {
     sections: [
     {
       h: "The problem",
+      lead: "I wanted the feeling of old UK underground radio — one person's own selection, people calling in — without the cost of running a station.",
       body: [
       "I built slashtra.in because I like the radio format, and because it was fun. For me, music is less about listening and more about sharing. I prefer sets where a person has picked the tracks: it's more personal, more fun, and usually a better experience than whatever is played the most.",
       "In the old mixes from UK underground radio that I listen to, people call in and the host sends greetings. I miss that. Broadcasting on FM takes licences, but that was never the point. The question was: how can anyone run a station like that, as cheaply as possible?"]
@@ -216,7 +217,7 @@ const CASES = {
       },
       {
         t: "Private stays private",
-        p: "While building it, I saw information travel between AI chats further than I wanted — and depending on the job, I want to share different things. So anything in my competence profile can be marked private: it still counts when the agent matches me against ads, but it never appears in a CV or a cover letter. And anything on my keep-private list is scrubbed from everything sent to the AI."
+        p: "While building it, I saw that when it drafted CVs, information travelled between AI chats further than I wanted — and depending on the job, I want to share different things. So anything in my competence profile can be marked private: it still counts when the agent matches me against ads, but it never appears in a CV or a cover letter. And anything on my keep-private list is scrubbed from everything sent to the AI."
       }]
 
     },
@@ -245,13 +246,14 @@ const CASES = {
     {
       h: "What's next",
       body: [
-      "Today it works for one person. Before it can work for more, two things need solving: privacy, so that personal details are protected by meaning and not just by a word list, and cost, since many users would need a paid AI service instead of my own subscription."]
+      "Today it works for one person. Before it can work for more, two things need solving: privacy, so that personal details are protected by meaning and not just by a word list, and cost, since many users would need a paid AI service instead of my own subscription.",
+      "The next step is the writing. I want it to create CVs that both get through automated screening and include the right things — and that keep my own tone and thinking, so a CV or cover letter reads like a message from me, not from an AI."]
 
     },
     {
       h: "What I learned",
       body: [
-      "The hard part wasn't building the agent. It was getting the AI to interpret information the way I meant it — what counts as a match, when to ask, and what to leave out. That is where most of my design work went."]
+      "It isn't a finished agent yet. The hard part so far has been tuning it until I was happy with the jobs it showed me — getting the AI to interpret information the way I meant it: what counts as a match, when to ask, and what to leave out. That is where most of my design work went."]
 
     }]
 
@@ -604,8 +606,9 @@ function CaseStudy({ id, onNavigate }) {
       </div>}
 
       {c.sections.map((s, i) =>
-      <section className="case__section" key={i}>
+      <section className={`case__section${s.lead ? " case__section--lead" : ""}`} key={i}>
           <h2>{s.h}</h2>
+          {s.lead && <h3 className="case__lead">{s.lead}</h3>}
           {s.body.map((p, j) => <p key={j}>{p}</p>)}
           {s.highlight &&
         <div className="case__highlight" style={{ marginTop: 24 }}>
@@ -619,8 +622,7 @@ function CaseStudy({ id, onNavigate }) {
         <div className="case__stories">
               {s.stories.map((st, k) =>
           <div className="case__story" key={k}>
-                  <span className="case__story-n">{String(k + 1).padStart(2, "0")}</span>
-                  <div>
+                  <div className="case__story-text">
                     <h4>{st.t}</h4>
                     <p>{st.p}</p>
                   </div>

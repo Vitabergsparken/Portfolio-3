@@ -733,27 +733,39 @@ body { min-height: 100vh; }
 .case__cover:has(.case__cover-art) { display: flex; align-items: center; justify-content: center; }
 
 /* Decision stories */
-.case__stories { margin-top: 24px; display: flex; flex-direction: column; }
-.case__story { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 16px; padding: 20px 0; border-top: 1px solid var(--line-soft); }
-.case__story:last-child { border-bottom: 1px solid var(--line-soft); }
-.case__story-n { font-size: var(--fs-small); color: var(--fg-muted); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.case__stories { margin-top: 24px; display: flex; flex-direction: column; gap: 32px; }
+/* Stories simply stacked: title and text, with space between, no numbers, rules or outlines */
+.case__story-text { padding: 0; }
 .case__story h4 { margin: 0 0 6px; font-size: 18px; font-weight: 500; }
 .case__section .case__story p { margin: 0; }
 
 /* Product screenshots in case studies: wider than the text, on a dark stage */
 .case__shot {
+  --stage-pad: clamp(16px, 4vw, 48px);
   margin: 32px 0 8px;
   width: min(calc(100vw - 2 * var(--gutter)), calc(900px - 2 * var(--gutter)));
+  container-type: inline-size;
 }
-.case__shot-stage { background: var(--ink); padding: clamp(16px, 4vw, 48px); }
-.case__shot-window { background: var(--paper); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35); }
+/* Every screenshot sits in the same 16:10 stage, centred, on the same grey as the models */
+.case__shot-stage {
+  box-sizing: border-box;
+  aspect-ratio: 16 / 10;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--paper-deep);
+  padding: var(--stage-pad);
+}
+.case__shot-window { background: var(--paper); box-shadow: 0 8px 28px rgba(7, 7, 13, 0.18); }
 .case__shot-bar { display: flex; align-items: center; justify-content: space-between; height: 28px; padding-left: 12px; background: var(--paper-deep); border-bottom: 1px solid var(--line-soft); }
 .case__shot-bar span { font-size: var(--fs-micro); color: var(--fg-muted); }
 .case__shot-ctl { flex: none; display: block; }
 .case__shot-ctl path, .case__shot-ctl rect { fill: none; stroke: var(--fg-muted); stroke-width: 1; }
-.case__shot img { width: 100%; height: auto; display: block; }
+.case__shot img {
+  display: block; width: auto; height: auto;
+  max-width: calc(100cqw - 2 * var(--stage-pad));
+  max-height: calc(100cqw * 0.625 - 2 * var(--stage-pad) - 28px);
+}
 .case__shot figcaption { margin-top: 10px; font-size: var(--fs-small); color: var(--fg-muted); line-height: 1.4; max-width: 640px; }
-.case__story .case__shot--story { grid-column: 1 / -1; margin-top: 12px; }
+.case__story .case__shot--story { margin-top: 16px; }
 
 /* A live site inside a case, behind a button (LiveFrame in pages.jsx) */
 .case__live-frame { display: block; width: 100%; height: min(640px, 80vh); border: 0; background: var(--ink); }
@@ -766,3 +778,25 @@ body { min-height: 100vh; }
 .case__live-poster > :not(img) { position: relative; }
 .case__live { margin-top: 0; }
 .case__live-poster p { margin: 0; max-width: 360px; font-size: var(--fs-small); color: var(--fg-inverse); opacity: 0.7; }
+
+/* A section that carries the case's main point (e.g. the problem): set apart on its own panel */
+.case__section--lead {
+  max-width: none;
+  margin: clamp(32px, 5vw, 56px) 0;
+  padding: clamp(40px, 6vw, 64px);
+  background: var(--paper-deep);
+  border-left: 4px solid var(--ink);
+}
+.case__section--lead > * { max-width: 640px; }
+.case__section--lead .case__lead { margin-bottom: 24px; }
+
+.case__live .case__shot-stage { flex-direction: column; align-items: stretch; }
+.case__live .case__shot-window { display: flex; flex-direction: column; flex: 1; }
+.case__live .case__live-poster { flex: 1; }
+.case__live .case__live-frame { height: min(640px, 80vh); }
+
+/* Models (stats figures) as wide as the screenshots */
+.kmodel { width: min(calc(100vw - 2 * var(--gutter)), calc(900px - 2 * var(--gutter))); box-sizing: border-box; }
+
+/* Highlight boxes (e.g. "Search, ask, check, learn") as wide as the screenshots and models */
+.case__highlight { width: min(calc(100vw - 2 * var(--gutter)), calc(900px - 2 * var(--gutter))); box-sizing: border-box; }
