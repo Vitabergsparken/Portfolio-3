@@ -60,7 +60,7 @@ function About({ onNavigate }) {
 
 // Order of the cases everywhere: Work page, cube, and "Next case" links.
 // To reorder, add or remove a case, change this list only.
-const CASE_ORDER = ["jobbagenten", "slashtrain", "inamo", "aiportfolio"];
+const CASE_ORDER = ["jobbagenten", "slashtrain", "aiportfolio", "inamo"];
 
 const CASES = {
   slashtrain: {
