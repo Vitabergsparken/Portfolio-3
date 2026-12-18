@@ -181,7 +181,7 @@ const CASES = {
 
       loop: true,
       afterLoop: [
-      "One rule: it never makes things up. A truth check reads every CV and letter before I see it."],
+      "One rule: it never makes things up. A truth guard reads every CV and letter before I see it."],
       image: { src: "assets/jobbagenten/truth-guard.png", alt: "The truth guard's verdict on a cover letter: rejected, with the reasons listed", caption: "The truth guard rejecting a draft. The letter claimed a design proposal and a portfolio link were attached — neither existed. Employer name blurred." },
       note: "A match goes both ways. The agent doesn't only look for jobs I qualify for, but for jobs I actually want: my wants and stances are part of the score, and an ad that goes against them scores lower — with the reason spelled out."
     },
