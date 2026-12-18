@@ -154,10 +154,10 @@ const CASES = {
   jobbagenten: {
     year: "2026",
     kind: "Product",
-    listTitle: "Jobbagenten — a job agent that gets better at finding your job every time you use it",
+    listTitle: "Jobbagenten — it asks, I answer. It drafts, I approve",
     cubeLabel: "Product — Jobbagenten",
     eyebrow: "Product · 2026",
-    title: "Jobbagenten — a job agent that gets better at finding your job every time you use it.",
+    title: "Jobbagenten — it asks, I answer. It drafts, I approve.",
     meta: [
     ["Role", "Designer + builder"],
     ["Tools", "Claude Code, Python"],
