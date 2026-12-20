@@ -822,7 +822,7 @@ body { min-height: 100vh; }
 .kloop__box--fits { grid-area: 3 / 5; }
 .kloop__box--cant { grid-area: 5 / 5; }
 .kloop__box--dsnt { grid-area: 7 / 5; }
-.kloop__box--ask { grid-area: 5 / 7; text-align: center; }
+.kloop__box--ask { grid-area: 5 / 7; background: var(--ink); color: var(--paper); border-color: var(--ink); } /* the step where it needs me: highest in the hierarchy */
 .kloop__note { grid-area: 3 / 7; align-self: end; padding: 0 12% 4px calc(25% + 8px); }
 .kloop__adsarrow { grid-area: 5 / 2; position: relative; }
 .kloop__adsarrow::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; margin-top: -0.5px; border-top: 1px solid var(--ink); }

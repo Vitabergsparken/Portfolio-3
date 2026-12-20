@@ -497,6 +497,8 @@ const KLOOP_LINES = {
   [2, 1, [["v", 50, 0, 100], ["a", "down", 50, 100]]],
   ["2 / 9", 5, [["v", 50, 0, 100]]],
   ["4 / 11", 1, [["v", 50, 0, 100]]],
+  [5, 1, [["h", 50, 50, 100]]], // stubs start on the rail, not beside it
+  [7, 1, [["h", 50, 50, 100]]],
   [5, 2, [["h", 50, 0, 100], ["a", "right", 100, 50]]],
   [5, 4, [["h", 50, 0, 50, true], ["v", 50, 50, 100, true]]],
   ["6 / 9", 4, [["v", 50, 0, 100, true]]],
@@ -504,7 +506,7 @@ const KLOOP_LINES = {
   [8, 3, [["v", "24px", 0, 100], ["a", "down", "24px", 100]]],
   [9, 4, [["v", 50, 0, 30, true], ["h", 30, 0, 50, true], ["a", "left", 0, 30], ["h", 70, 0, 100]]],
   [9, 5, [["v", 50, 0, 70], ["h", 70, 0, 50]]],
-  [11, 1, [["v", 50, 0, 50]]],
+  [11, 1, [["v", 50, 0, 50], ["h", 50, 50, 100]]],
   [11, 2, [["h", 50, 0, 100], ["a", "right", 100, 50]]]]
 };
 
@@ -543,7 +545,7 @@ function LoopModel() {
         {box("dsnt", "Doesn't fit", "Set aside, I can still see why")}
         <div className="kloop__box kloop__box--ask">
           <span className="kloop__title">It asks me about the gap</span>
-          <span className="kloop__title">My answer fills it</span>
+          <span className="kloop__small">My answer fills it</span>
         </div>
         <span className="kloop__note">a gap? it asks first</span>
         <KloopLines which="wide" />
