@@ -36,7 +36,6 @@ function About({ onNavigate }) {
         <img src="assets/portrait.png" alt="Leo Stider on the rocks, with a lime sky." />
       </div>
       <div className="about__text">
-        <div className="eyebrow">About · 01</div>
         <h1>Hi, I'm Leo — a <em>UX-designer</em> based in Stockholm.</h1>
         <p>I've wanted to work with design all my life. I didn't realize it until I started my UX-design education at Chas Academy in 2023.</p>
         <p>I believe a great UX-designer is one who has a real understanding of their user, and the fundamentals and creativity to turn that understanding into a clear solution - FAST, thanks to AI-software.</p>
