@@ -1,4 +1,5 @@
 /* global React, ReactDOM, TopNav, Landing, About, CaseStudy, WorkIndex, Resume,
+   QuickNav, StartChoice, OneMinute,
    TweaksPanel, useTweaks, TweakSection, TweakToggle, TweakSlider, TweakColor, TweakRadio */
 
 const { useState: useS, useEffect: useE } = React;
@@ -13,14 +14,18 @@ const DEFAULTS = /*EDITMODE-BEGIN*/{
   "auraBlur": 30
 } /*EDITMODE-END*/;
 
+// "home" asks how the visitor wants to browse. "one" is the one-minute version,
+// "explore" is the cube. The first two share their own menu (QuickNav); on
+// "explore" the menu bar starts closed, since the cube is the menu there.
+const QUICK_PAGES = ["home", "one"];
+const menuStartsOpen = (page) => !QUICK_PAGES.includes(page) && page !== "explore";
+
 function App() {
   const [t, setTweak] = useTweaks(DEFAULTS);
   const [route, setRoute] = useS({ page: "home", id: null });
   const [menuOpen, setMenuOpen] = useS(false);
 
   // Hash routing — so refresh keeps the page and external links work.
-  // The menu bar is closed on the landing (cube is the menu) and open
-  // elsewhere (you navigate by the menu there).
   useE(() => {
     const apply = () => {
       const h = window.location.hash.replace(/^#/, "");
@@ -28,7 +33,7 @@ function App() {
       const [page, id] = h.split("/");
       const p = page || "home";
       setRoute({ page: p, id: id || null });
-      setMenuOpen(p !== "home");
+      setMenuOpen(menuStartsOpen(p));
     };
     apply();
     window.addEventListener("hashchange", apply);
@@ -39,7 +44,7 @@ function App() {
     const hash = id ? `${page}/${id}` : page === "home" ? "" : page;
     window.location.hash = hash;
     setRoute({ page, id: id || null });
-    setMenuOpen(page !== "home");
+    setMenuOpen(menuStartsOpen(page));
     window.scrollTo({ top: 0, behavior: "instant" });
   };
 
@@ -56,19 +61,24 @@ function App() {
     return () => cancelAnimationFrame(id);
   }, []);
 
-  const showFooter = route.page !== "home";
+  const showFooter = route.page !== "explore";
 
   return (
     <div className="frame" style={{ "--accent": t.accent, "--face-blur": `${t.auraBlur}px`, "--deco-scale": t.decoSize }}>
+      {QUICK_PAGES.includes(route.page) ?
+      <QuickNav onNavigate={navigate} /> :
       <TopNav
         route={route}
         onNavigate={navigate}
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((o) => !o)} />
+      }
       
 
       <main className="pds-page" style={{ display: 'flex', flexDirection: 'column' }}>
-        {route.page === "home" &&
+        {route.page === "home" && <StartChoice onNavigate={navigate} />}
+        {route.page === "one" && <OneMinute route={route} />}
+        {route.page === "explore" &&
         <Landing
           onNavigate={navigate}
           idleSpin={t.idleSpin}

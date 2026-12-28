@@ -29,7 +29,7 @@ Entry point is `index.html`. It loads, in order:
 2. `styles.css` — this prototype's styles (all built on DS `var(--*)` tokens)
 3. React 18.3.1 + Babel standalone (CDN, pinned)
 4. The app scripts as Babel modules: `tweaks-panel.jsx`, `cube.jsx`, `nav.jsx`,
-   `pages.jsx`, `app.jsx`
+   `pages.jsx`, `quick.jsx`, `app.jsx`
 
 ### Files
 
@@ -40,6 +40,7 @@ Entry point is `index.html`. It loads, in order:
 | `cube.jsx` | The 3D cube — the home-page menu. Drag to rotate, release to glide. |
 | `nav.jsx` | `TopNav` — collapsible menu bar; the "Simplify" button toggles the links. |
 | `pages.jsx` | Page bodies: `Landing`, `About`, `CaseStudy`, `WorkIndex`, `Resume` + `CASES` data. |
+| `quick.jsx` | First page (`StartChoice`: how do you want to browse?), the one-minute version (`OneMinute`) and their menu (`QuickNav`). |
 | `styles.css` | All component styles for the prototype. |
 | `tweaks-panel.jsx` | Reusable in-page "Tweaks" panel + form controls. |
 | `ds/` | The Portfolio Design System — tokens, fonts, components. |
@@ -69,8 +70,10 @@ add an entry to `CASES` (with `year`, `kind`, `listTitle`, `cubeLabel`) and its 
 ### Routing
 
 Hash-based, handled in `app.jsx`: `#about`, `#work`, `#case/inamo`, `#resume`,
-empty hash = home. The top menu is closed on home (the cube is the menu) and opens
-automatically on inner pages.
+`#one` = the one-minute version, `#explore` = the cube, empty hash = the choice between
+them. The top menu is closed on `#explore` (the cube is the menu) and opens
+automatically on inner pages. "Home" in that menu goes to the cube; the LEO STIDER
+mark goes to the choice.
 
 ### The cube (`cube.jsx`)
 
@@ -89,6 +92,10 @@ The visual language is defined in `ds/` (Portfolio Design System): ink `#07070D`
 lime accent `#D1FE1B`, paper `#F1F0FF`, lavender `#E3E0FF`; **Outfit** for all type;
 sharp corners, hairline rules, generous whitespace, lime used sparingly. Use the
 `var(--*)` tokens in `ds/colors_and_type.css` — don't hard-code colors or type.
+
+**Boxes:** use `.pds-panel` (`ds/portfolio.css`) for a lavender box. A box never has an
+ink border down its left side; the fill is enough. Before drawing a new kind of box,
+reuse one the cases already have.
 
 ## Productionizing (optional)
 

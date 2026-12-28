@@ -598,6 +598,11 @@ textarea.pds-field__input:not(:placeholder-shown) {
     transparent 0 12px, rgba(241, 240, 255, 0.06) 12px 13px);
 }
 
+/* ---------- Panel ----------
+   The lavender box that sets content apart. The fill does that on its own:
+   a panel never gets an ink border down its left side. */
+.pds-panel { background: var(--paper-deep); border: 0; }
+
 /* ---------- Process step ---------- */
 .pds-step {
   display: flex;

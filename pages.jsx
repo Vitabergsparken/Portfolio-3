@@ -693,7 +693,7 @@ function CaseStudy({ id, onNavigate }) {
       </div>}
 
       {c.sections.map((s, i) =>
-      <section className={`case__section${s.lead ? " case__section--lead" : ""}`} key={i}>
+      <section className={`case__section${s.lead ? " case__section--lead pds-panel" : ""}`} key={i}>
           <h2>{s.h}</h2>
           {s.lead && <h3 className="case__lead">{s.lead}</h3>}
           {s.body.map((p, j) => <p key={j}>{p}</p>)}

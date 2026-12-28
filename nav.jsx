@@ -5,7 +5,7 @@
 
 function TopNav({ route, onNavigate, menuOpen, onToggleMenu }) {
   const links = [
-  { id: "home", label: "Home" },
+  { id: "explore", label: "Home" },
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
   { id: "resume", label: "Résumé" }];
