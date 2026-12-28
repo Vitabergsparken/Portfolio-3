@@ -97,6 +97,8 @@ sharp corners, hairline rules, generous whitespace, lime used sparingly. Use the
 ink border down its left side; the fill is enough. Before drawing a new kind of box,
 reuse one the cases already have.
 
+**Separators:** write `Product - 2026` with a hyphen, never a middle dot (`·`).
+
 ## Productionizing (optional)
 
 To move off the in-browser Babel setup: scaffold a Vite + React app, convert each

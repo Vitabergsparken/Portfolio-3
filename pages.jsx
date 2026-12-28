@@ -11,14 +11,14 @@ function Landing({ onNavigate, idleSpin = true, momentum = 0.94, aboutEmphasis =
   return (
     <div className="landing-a">
       <div className="landing-a__status">
-        <span>Stockholm · 2026</span>
+        <span>Stockholm - 2026</span>
         <span>Drag the cube to explore →</span>
         <span>Open to roles</span>
       </div>
       <div className="cube-stage">
         <Cube onNavigate={onNavigate} idleSpin={idleSpin} momentum={momentum} aboutEmphasis={aboutEmphasis} drift={drift} />
         <div className="cube-stage__hint">
-          <span className="dot"></span> Drag to rotate · release to glide
+          <span className="dot"></span> Drag to rotate - release to glide
         </div>
       </div>
     </div>);
@@ -67,7 +67,7 @@ const CASES = {
     kind: "Product",
     listTitle: "slashtra.in — an underground radio station anyone can run for the price of a server and a domain",
     cubeLabel: "Product — slashtra.in",
-    eyebrow: "Product · 2026",
+    eyebrow: "Product - 2026",
     title: "slashtra.in — an underground radio station anyone can run for the price of a server and a domain.",
     meta: [
     ["Role", "Designer + builder"],
@@ -80,7 +80,7 @@ const CASES = {
     coverLive: {
       src: "https://slashtra.in",
       title: "slashtra.in, live",
-      window: "slashtra.in · live",
+      window: "slashtra.in - live",
       button: "Tune in to the radio here",
       note: "Nothing loads until you press. Here the music doesn't start by itself: after ACCEPT & TUNE IN, press the YouTube player.",
       caption: "The real station, not a recording. On slashtra.in itself the music starts as soon as you accept."
@@ -107,7 +107,7 @@ const CASES = {
         "The voices. Hosts and callers talk in Discord. A bot carries only their voices to the website, and the music dips while someone talks."]
 
       },
-      image: { window: "slashtra.in · studio", src: "assets/slashtrain/running-order.png", alt: "The host desk's running order: DJ sets, an interview and call-ins, each with its length, and a button to start the programme", caption: "The host desk, where a programme is planned as a running order and DJs are booked. It's the part of the design I'm least happy with (see what I learned). Shown with the built-in example programme." },
+      image: { window: "slashtra.in - studio", src: "assets/slashtrain/running-order.png", alt: "The host desk's running order: DJ sets, an interview and call-ins, each with its length, and a button to start the programme", caption: "The host desk, where a programme is planned as a running order and DJs are booked. It's the part of the design I'm least happy with (see what I learned). Shown with the built-in example programme." },
       note: "Everything is modelled on a real radio station: programmes, hosts, DJs, a schedule and an ON AIR light. When I was unsure, I asked how a real station would do it."
     },
     {
@@ -155,7 +155,7 @@ const CASES = {
     kind: "Product",
     listTitle: "Jobbagenten — it asks, I answer. It drafts, I approve",
     cubeLabel: "Product — Jobbagenten",
-    eyebrow: "Product · 2026",
+    eyebrow: "Product - 2026",
     title: "Jobbagenten — it asks, I answer. It drafts, I approve.",
     meta: [
     ["Role", "Designer + builder"],
@@ -256,7 +256,7 @@ const CASES = {
     kind: "Research",
     listTitle: "Mapping inamo's user-testing platform",
     cubeLabel: "Research — inamo",
-    eyebrow: "Research · 2025",
+    eyebrow: "Research - 2025",
     title: "inamo — mapping a remote user-testing platform.",
     meta: [
     ["Role", "UX Researcher"],
@@ -332,7 +332,7 @@ const CASES = {
     kind: "Product",
     listTitle: "AI portfolio redesign — rebuilt with Claude",
     cubeLabel: "Product — AI portfolio redesign",
-    eyebrow: "Product · 2026",
+    eyebrow: "Product - 2026",
     title: "AI portfolio redesign — rebuilding this site with Claude.",
     meta: [
     ["Role", "Designer + builder"],
@@ -445,7 +445,7 @@ function KnowledgeModel() {
       </div>
 
       <div className="kmodel__block">
-        <h5 className="kmodel__h">Where they came from <span className="kmodel__h-note">· roles, skills, projects and education (110)</span></h5>
+        <h5 className="kmodel__h">Where they came from <span className="kmodel__h-note">- roles, skills, projects and education (110)</span></h5>
         <Stack items={m.sources} label="Of 110 roles, skills, projects and education: 72 from my own answers, 20 cite my CV, 18 from earlier texts" />
         <Key items={m.sources} />
       </div>
@@ -688,7 +688,7 @@ function CaseStudy({ id, onNavigate }) {
         {c.coverArt === "squares" ? <SquaresCover /> :
         c.coverImg ?
         <img src={c.coverImg} alt={c.coverAlt || ""} /> :
-        <>Cover placeholder · {c.eyebrow}</>}
+        <>Cover placeholder - {c.eyebrow}</>}
       </div>}
 
       {c.sections.map((s, i) =>
@@ -767,7 +767,7 @@ function WorkIndex({ onNavigate }) {
             <div className="pds-row__body">
               <div className="pds-row__meta">
                 <span>{c.year}</span>
-                <span className="pds-row__meta-sep">·</span>
+                <span className="pds-row__meta-sep">-</span>
                 <span>{c.kind}</span>
               </div>
               <div className="pds-row__title">{c.title}</div>

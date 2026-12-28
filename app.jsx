@@ -95,7 +95,7 @@ function App() {
 
       {showFooter &&
       <footer className="foot" style={{ backgroundColor: "rgb(227, 224, 255)" }}>
-          <div style={{ color: "rgb(0, 0, 0)" }}>Leo Stider · {new Date().getFullYear()}</div>
+          <div style={{ color: "rgb(0, 0, 0)" }}>Leo Stider - {new Date().getFullYear()}</div>
           <div className="foot__links">
             <a href="mailto:lestider@gmail.com" target="_blank" rel="noopener noreferrer" style={{ color: "rgb(0, 0, 0)" }}>Email</a>
             <a href="tel:+46720116696" target="_blank" rel="noopener noreferrer" style={{ color: "rgb(0, 0, 0)" }}>Phone</a>
