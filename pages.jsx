@@ -758,7 +758,6 @@ function WorkIndex({ onNavigate }) {
 
   return (
     <div style={{ maxWidth: 1080, margin: "0 auto", padding: "clamp(40px, 6vw, 96px) var(--gutter)" }}>
-      <div className="eyebrow" style={{ marginBottom: 16 }}>Selected work · 2025 — 2026</div>
       <h1 style={{ fontSize: "clamp(48px, 7vw, 96px)", fontWeight: 300, letterSpacing: "-0.04em", lineHeight: 0.95, marginBottom: 48 }}>
         Things I designed, researched, and shipped.
       </h1>
