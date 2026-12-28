@@ -85,11 +85,11 @@ function ContactFace() {
 
 function ResumeFace({ onNavigate }) {
   return <>
-    <div className="cube__corner">Résumé · 05 / 06</div>
-    <p className="cube__big" style={{ lineHeight: "0.95" }}><span style={{ position: 'relative', zIndex: 1 }}>RESUMÉ</span><br /><span style={{ background: 'var(--accent)', padding: '0 10px', marginLeft: -2, lineHeight: "0.95", letterSpacing: "-1.9px" }}>45 SEC READ </span></p>
+    <div className="cube__corner">Resume · 05 / 06</div>
+    <p className="cube__big" style={{ lineHeight: "0.95" }}><span style={{ position: 'relative', zIndex: 1 }}>RESUME</span><br /><span style={{ background: 'var(--accent)', padding: '0 10px', marginLeft: -2, lineHeight: "0.95", letterSpacing: "-1.9px" }}>45 SEC READ </span></p>
     <a onClick={(e) => {e.stopPropagation();onNavigate("resume");}}
     style={{ borderBottom: '1.5px solid currentColor', alignSelf: 'flex-start', fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', cursor: 'pointer', paddingBottom: 2 }}>
-      Open résumé →
+      Open resume →
     </a>
   </>;
 }
@@ -173,7 +173,7 @@ function Cube({ size = CUBE_SIZE, onNavigate, idleSpin = true, momentum = 0.94, 
   }, []);
 
   const onPointerDown = useCb1((e) => {
-    // Let taps on face links/buttons (résumé, contact, projects, about) fall
+    // Let taps on face links/buttons (resume, contact, projects, about) fall
     // through to their native click — don't start a drag/capture for them.
     if (e.target.closest("a, button")) return;
     stopInertia();

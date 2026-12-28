@@ -1,5 +1,5 @@
 /* global React, Cube */
-// pages.jsx — all page bodies: landing variants, about, case studies, résumé.
+// pages.jsx — all page bodies: landing variants, about, case studies, resume.
 
 const { useState: useStateP } = React;
 
@@ -783,7 +783,7 @@ function WorkIndex({ onNavigate }) {
 }
 
 // ============================================================
-// RÉSUMÉ — content matches the user's PDF résumé
+// RESUME — content matches the user's PDF resume
 // ============================================================
 
 function Resume() {

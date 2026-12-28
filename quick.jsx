@@ -17,7 +17,7 @@ function QuickNav({ onNavigate }) {
           <button type="button" className="topnav__brand" onClick={() => go("home")}>LEO STIDER</button>
           <div className="topnav__right">
             <button type="button" className="topnav__link" onClick={() => go("about")}>About</button>
-            <button type="button" className="topnav__link" onClick={() => {setOpen(false);resume.current.showModal();}}>Résumé</button>
+            <button type="button" className="topnav__link" onClick={() => {setOpen(false);resume.current.showModal();}}>Resume</button>
             <button type="button" className="topnav__link" onClick={() => go("one", "contact")}>Contact</button>
             <button type="button" className="topnav__toggle" aria-expanded={open} aria-controls="quick-projects" onClick={() => setOpen((o) => !o)}>
               Projects <span className="chev" aria-hidden>▾</span>
@@ -32,7 +32,7 @@ function QuickNav({ onNavigate }) {
           )}
         </div>
       </nav>
-      <dialog className="quick-dialog" ref={resume} aria-label="Résumé" onClick={(e) => {if (e.target === e.currentTarget) e.currentTarget.close();}}>
+      <dialog className="quick-dialog" ref={resume} aria-label="Resume" onClick={(e) => {if (e.target === e.currentTarget) e.currentTarget.close();}}>
         <div className="quick-dialog__bar">
           <button type="button" className="pds-btn pds-btn--sm" onClick={() => resume.current.close()}>Close</button>
         </div>

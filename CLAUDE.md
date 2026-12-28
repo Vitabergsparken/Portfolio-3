@@ -107,7 +107,7 @@ unchanged — only the module wiring differs.
 
 ## Open tasks
 
-### résumé PDF — fit to one A4 page
+### resume PDF — fit to one A4 page
 `resume-print.html` prints with margins set to **None** and looks correct, but the
 content is slightly too long and spills onto a second page. To fix: reduce vertical
 spacing in the `@media print` block in `resume-print.html` without making the

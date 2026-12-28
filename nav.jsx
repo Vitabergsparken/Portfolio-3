@@ -8,7 +8,7 @@ function TopNav({ route, onNavigate, menuOpen, onToggleMenu }) {
   { id: "explore", label: "Home" },
   { id: "about", label: "About" },
   { id: "work", label: "Work" },
-  { id: "resume", label: "Résumé" }];
+  { id: "resume", label: "Resume" }];
 
   const isActive = (id) => {
     if (id === "work") return route.page === "case" || route.page === "work";
