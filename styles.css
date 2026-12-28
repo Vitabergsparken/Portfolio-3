@@ -194,12 +194,8 @@ body { min-height: 100vh; }
   50%      { transform: scale(1.08); }
 }
 
-.cube__corner {
-  font-family: var(--font-sans);
-  font-size: 11px; font-weight: 600;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  opacity: 0.65;
-}
+/* empty first row, so the text keeps its place in the middle and at the bottom */
+.cube__face::before { content: ""; height: 16px; }
 .cube__title {
   font-size: 32px; font-weight: 400;
   letter-spacing: -0.03em; line-height: 0.95; margin: 0;

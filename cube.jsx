@@ -1,5 +1,5 @@
 /* global React */
-// Archive v1 cube — colored faces with borders, corner labels, sentence-case text.
+// Archive v1 cube — colored faces with borders, sentence-case text.
 
 const { useState: useS1, useRef: useR1, useEffect: useE1, useCallback: useCb1 } = React;
 
@@ -35,7 +35,6 @@ function CubeFace({ id, rx, ry, children, variant }) {
 
 function FrontFace() {
   return <>
-    <div className="cube__corner">Leo Stider · 01 / 06</div>
     <h2 className="cube__title" style={{ fontSize: "44px" }}>LEO STIDER<br />UX-DESIGN<br /><em style={{ color: 'var(--fg-muted)', fontSize: "44px" }}>STOCKHOLM</em></h2>
     <div className="cube__sub">Drag to explore →</div>
   </>;
@@ -47,7 +46,6 @@ function ProjectsFace({ onNavigate }) {
   const items = window.CASE_ORDER.map((id) => ({ id, label: window.CASES[id].cubeLabel }));
 
   return <>
-    <div className="cube__corner">Selected work · 02 / 06</div>
     <ul className="cube__list">
       {items.map((i) =>
       <li key={i.id}>
@@ -61,7 +59,6 @@ function ProjectsFace({ onNavigate }) {
 
 function AboutFace({ onNavigate, emphasis = "accent" }) {
   return <>
-    <div className="cube__corner">About · 03 / 06</div>
     <p className="cube__big cube__about" data-emphasis={emphasis} style={{ lineHeight: "0.95" }}><span style={{ position: 'relative', zIndex: 1 }}>UX-design</span><br /><span style={{ position: 'relative', zIndex: 1 }}>+ vibecode</span><br />= <span className="cube__ship">shipped</span></p>
     <a onClick={(e) => {e.stopPropagation();onNavigate("about");}}
     style={{ borderBottom: '1.5px solid currentColor', alignSelf: 'flex-start', fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', cursor: 'pointer', paddingBottom: 2 }}>
@@ -72,7 +69,6 @@ function AboutFace({ onNavigate, emphasis = "accent" }) {
 
 function ContactFace() {
   return <>
-    <div className="cube__corner">Contact · 04 / 06</div>
     <div className="cube__contact">
       <div className="cube__sub" style={{ opacity: 0.7 }}>Mail</div>
       <a href="mailto:lestider@gmail.com" target="_blank" rel="noopener noreferrer">lestider@gmail.com</a>
@@ -85,7 +81,6 @@ function ContactFace() {
 
 function ResumeFace({ onNavigate }) {
   return <>
-    <div className="cube__corner">Resume · 05 / 06</div>
     <p className="cube__big" style={{ lineHeight: "0.95" }}><span style={{ position: 'relative', zIndex: 1 }}>RESUME</span><br /><span style={{ background: 'var(--accent)', padding: '0 10px', marginLeft: -2, lineHeight: "0.95", letterSpacing: "-1.9px" }}>45 SEC READ </span></p>
     <a onClick={(e) => {e.stopPropagation();onNavigate("resume");}}
     style={{ borderBottom: '1.5px solid currentColor', alignSelf: 'flex-start', fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', cursor: 'pointer', paddingBottom: 2 }}>
@@ -96,7 +91,6 @@ function ResumeFace({ onNavigate }) {
 
 function StatusFace() {
   return <>
-    <div className="cube__corner">Status · 06 / 06</div>
     <div>
       <p className="cube__big" style={{ fontSize: 40 }}>Currently<br />open to<br />positions.</p>
       <p style={{ marginTop: 16, fontSize: 14, lineHeight: 1.4 }}>Including various design roles<br />from December 2026.</p>
