@@ -71,7 +71,7 @@ function ContactFace() {
   return <>
     <div className="cube__contact">
       <div className="cube__sub" style={{ opacity: 0.7 }}>Mail</div>
-      <a href="mailto:lestider@gmail.com" target="_blank" rel="noopener noreferrer">lestider@gmail.com</a>
+      <a href="mailto:leostider@gmail.com" target="_blank" rel="noopener noreferrer">leostider@gmail.com</a>
       <div className="cube__sub" style={{ opacity: 0.7, marginTop: 16 }}>Phone</div>
       <a href="tel:+46720116696" target="_blank" rel="noopener noreferrer">+46 720 11 66 96</a>
     </div>

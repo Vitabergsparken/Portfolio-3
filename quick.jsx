@@ -4,7 +4,7 @@
 
 const { useState: useStateQ, useEffect: useEffectQ, useRef: useRefQ } = React;
 
-const CONTACT_EMAIL = "lestider@gmail.com";
+const CONTACT_EMAIL = "leostider@gmail.com";
 
 function QuickNav({ onNavigate }) {
   const [open, setOpen] = useStateQ(false);

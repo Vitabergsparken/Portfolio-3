@@ -791,7 +791,7 @@ function Resume() {
         <div className="resume__head">
           <h1 className="resume__name">LEO STIDER</h1>
           <div className="resume__contact">
-            <a href="mailto:lestider@gmail.com" target="_blank" rel="noopener noreferrer">lestider@gmail.com</a>{" | "}<a href="tel:+46720116696" target="_blank" rel="noopener noreferrer">(+46) 720 11 66 96</a>{" | "}<a href="https://www.linkedin.com/in/leo-stider-0b781028b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="mailto:leostider@gmail.com" target="_blank" rel="noopener noreferrer">leostider@gmail.com</a>{" | "}<a href="tel:+46720116696" target="_blank" rel="noopener noreferrer">(+46) 720 11 66 96</a>{" | "}<a href="https://www.linkedin.com/in/leo-stider-0b781028b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
           </div>
         </div>
 
@@ -848,7 +848,7 @@ function Resume() {
         </div>
 
         <div className="resume__foot">
-          <a href="mailto:lestider@gmail.com" target="_blank" rel="noopener noreferrer" style={{border:0}}>lestider@gmail.com</a>
+          <a href="mailto:leostider@gmail.com" target="_blank" rel="noopener noreferrer" style={{border:0}}>leostider@gmail.com</a>
           <span>|</span>
           <a href="tel:+46720116696" target="_blank" rel="noopener noreferrer" style={{border:0}}>(+46) 720 11 66 96</a>
           <span>|</span>
