@@ -800,6 +800,12 @@ function Resume() {
         <h2>Experience</h2>
 
         <div className="resume__entry">
+          <h3>Frenda — Customer support</h3>
+          <span className="when">October 2026 – Present</span>
+          <p>Customer support for a digital cloud platform for dental practices.</p>
+        </div>
+
+        <div className="resume__entry">
           <h3>AI-assisted Design &amp; Prototyping</h3>
           <span className="when">April 2026 – Present</span>
           <p>Extensive experience using Claude Design and Claude Code to rapidly explore concepts and produce high-fidelity prototypes.</p>
