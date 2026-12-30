@@ -3,11 +3,11 @@
    Built on top of the design system. Most things use --tokens.
    ============================================================ */
 
-html, body {
-  background: var(--paper);
-  overflow-x: hidden;
-}
-body { min-height: 100vh; }
+html, body { background: var(--paper); }
+/* Sideways overflow is hidden on html only. With overflow-x: hidden on body too,
+   body becomes its own scroll container and the sticky menu scrolls away. */
+html { overflow-x: hidden; }
+body { min-height: 100vh; overflow-x: clip; }
 
 /* Use Outfit for everything — no mono placeholder font. The eyebrow / label
    styling (uppercase + tracking) is kept; only the family changes. */
